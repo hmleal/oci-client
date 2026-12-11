@@ -1,0 +1,10 @@
+{
+  // Build-only config: emits dist/ WITHOUT test files. The root tsconfig
+  // keeps type-checking everything (tests included) but never emits.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

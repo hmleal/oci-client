@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+
+# Test coverage
+coverage/
+
+# OS / editor noise
+.DS_Store

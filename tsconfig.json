@@ -1,0 +1,54 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "types": ["node"],
+
+    // Erasable TypeScript only (no enums, namespaces, or parameter
+    // properties). Together with verbatimModuleSyntax this guarantees
+    // Node can run the .ts sources directly via built-in type stripping,
+    // so `node` and `node --test` work without a loader or build step.
+    "erasableSyntaxOnly": true,
+
+    // Other Outputs
+    // The root config type-checks only (editors and `npm run typecheck`);
+    // emission happens via tsconfig.build.json.
+    "noEmit": true,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    // Forces `process.env["KEY"]` over `process.env.KEY`; off on purpose.
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  },
+  // Everything under src, tests included: this is the config editors and
+  // `npm run typecheck` use, so test files stay type-checked. Emission
+  // (excluding tests) happens through tsconfig.build.json.
+  "include": ["src"]
+}
